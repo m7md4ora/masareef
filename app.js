@@ -145,7 +145,7 @@
 
     $('balLabel').textContent = 'فاضل معاك ' + periodLabel(ui.period);
     var amtEl = $('balAmount');
-    amtEl.innerHTML = money(t.net) + ' <span>ج.م</span>';
+    amtEl.innerHTML = '<bdi dir="ltr">' + money(t.net) + '</bdi> <span>ج.م</span>';
     amtEl.classList.toggle('neg', t.net < 0);
     $('sumIn').textContent = money(t.inc);
     $('sumOut').textContent = money(t.out);
@@ -208,7 +208,7 @@
     if (!sub.length) sub.push(dayLabel(x.date));
     el.innerHTML = '<div class="ico">' + c.emoji + '</div>' +
       '<div class="mid"><strong>' + c.name + '</strong><small>' + sub.join(' · ') + '</small></div>' +
-      '<div class="val ' + x.type + '">' + (x.type === 'in' ? '+' : '−') + money(x.amount) + '</div>';
+      '<div class="val ' + x.type + '"><bdi dir="ltr">' + (x.type === 'in' ? '+' : '−') + money(x.amount) + '</bdi></div>';
     el.addEventListener('click', function () { openSheet(x.type, x.cat, x); });
     return el;
   }
@@ -233,8 +233,8 @@
       var t = totals(groups[day]);
       var head = document.createElement('header');
       head.innerHTML = '<b>' + dayLabel(day) + '</b><span>' +
-        (t.inc ? '+' + money(t.inc) : '') + (t.inc && t.out ? ' · ' : '') +
-        (t.out ? '−' + money(t.out) : '') + '</span>';
+        (t.inc ? '<bdi dir="ltr">+' + money(t.inc) + '</bdi>' : '') + (t.inc && t.out ? ' · ' : '') +
+        (t.out ? '<bdi dir="ltr">−' + money(t.out) + '</bdi>' : '') + '</span>';
       g.appendChild(head);
       var box = document.createElement('div');
       box.className = 'list';
@@ -366,7 +366,7 @@
     if (h > 0 && r > 0) {
       var total = round2(h * r);
       $('amountInput').value = String(total);
-      $('shiftNote').textContent = h + ' ساعة × ' + money(r) + ' = ' + money(total) + ' ج.م';
+      $('shiftNote').innerHTML = '<bdi dir="ltr">' + h + ' × ' + money(r) + ' = ' + money(total) + '</bdi> ج.م';
     } else {
       $('shiftNote').textContent = 'اكتب الساعات وسعر الساعة والمبلغ بيتحسب لوحده';
     }
